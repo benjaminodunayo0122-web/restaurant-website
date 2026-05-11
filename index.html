@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delicious Eats - Premium Restaurant</title>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #f4f7fb;
+            color: #2b2b2b;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff8a00, #ffb347);
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 45px;
+        }
+
+        header p {
+            color: rgba(255,255,255,0.9);
+            margin-top: 10px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #ff8a00;
+        }
+
+        .category {
+            margin-top: 20px;
+            padding: 12px;
+            background: #fff3e6;
+            border-left: 5px solid #ff8a00;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .subcategory {
+            margin-top: 10px;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .subcategory:hover {
+            background: #fff7ee;
+        }
+
+        .items {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-top: 10px;
+            background: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        #cart {
+            background: #fff8e6;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ffe2b3;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #ff8a00, #ffb347);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        .muted {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DELICIOUS EATS</h1>
+    <p>Fresh Food • Premium Taste • Easy Ordering</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>About Us</h2>
+        <p class="muted">
+            We serve high-quality meals made with fresh ingredients, designed to deliver a premium dining experience with fast and reliable service.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Our Services</h2>
+        <p>✔ Dine-in experience</p>
+        <p>✔ Online reservations</p>
+        <p>✔ Catering for events</p>
+        <p>✔ Takeaway orders</p>
+    </div>
+
+    <div class="card">
+        <h2>Menu</h2>
+
+        <div class="category">Rice Specialties</div>
+
+        <div class="subcategory" onclick="toggle('rice')">View Rice Menu</div>
+        <div class="items" id="rice">
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <img src="https://source.unsplash.com/60x60/?fried-rice">
+                    <span>Signature Fried Rice</span>
+                </div>
+                <input type="checkbox" value="Fried Rice - $10" onclick="addToCart(this)">
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <img src="https://source.unsplash.com/60x60/?chicken-rice">
+                    <span>Chicken Fried Rice</span>
+                </div>
+                <input type="checkbox" value="Chicken Rice - $12" onclick="addToCart(this)">
+            </div>
+
+        </div>
+
+        <div class="category">Chicken Meals</div>
+
+        <div class="subcategory" onclick="toggle('chicken')">View Chicken Menu</div>
+        <div class="items" id="chicken">
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <img src="https://source.unsplash.com/60x60/?grilled-chicken">
+                    <span>Grilled Chicken</span>
+                </div>
+                <input type="checkbox" value="Grilled Chicken - $14" onclick="addToCart(this)">
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <img src="https://source.unsplash.com/60x60/?fried-chicken">
+                    <span>Crispy Fried Chicken</span>
+                </div>
+                <input type="checkbox" value="Fried Chicken - $13" onclick="addToCart(this)">
+            </div>
+
+        </div>
+
+        <div class="category">Drinks</div>
+
+        <div class="subcategory" onclick="toggle('drinks')">View Drinks</div>
+        <div class="items" id="drinks">
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <img src="https://source.unsplash.com/60x60/?juice">
+                    <span>Fresh Juice</span>
+                </div>
+                <input type="checkbox" value="Juice - $5" onclick="addToCart(this)">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Your Order</h2>
+        <div id="cart">No items selected</div>
+        <h3>Total: $<span id="total">0</span></h3>
+    </div>
+
+    <div class="card">
+        <h2>Checkout</h2>
+
+        <select id="paymentMethod">
+            <option>Select Payment Method</option>
+            <option value="card">Card Payment</option>
+            <option value="online">Online Payment</option>
+            <option value="delivery">Pay on Delivery</option>
+        </select>
+
+        <button onclick="payNow()">Place Order</button>
+    </div>
+
+    <div class="card">
+        <h2>Contact & Reservation</h2>
+        <p>Email: contact@restaurant.com</p>
+        <p>Phone: +000 000 000 000</p>
+
+        <button onclick="window.location.href='mailto:contact@restaurant.com'">Send Email</button>
+        <button onclick="alert('Table reserved successfully!')">Book Table</button>
+    </div>
+
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(item){
+    let value = item.value;
+    let price = parseInt(value.split("$")[1]);
+
+    if(item.checked){
+        cart.push(value);
+        total += price;
+    } else {
+        cart = cart.filter(i => i !== value);
+        total -= price;
+    }
+
+    updateCart();
+}
+
+function updateCart(){
+    let box = document.getElementById("cart");
+
+    if(cart.length === 0){
+        box.innerHTML = "No items selected";
+    } else {
+        box.innerHTML = "<ul>" + cart.map(i => "<li>"+i+"</li>").join("") + "</ul>";
+    }
+
+    document.getElementById("total").innerText = total;
+}
+
+function toggle(id){
+    let el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+
+function payNow(){
+    let method = document.getElementById("paymentMethod").value;
+
+    if(cart.length === 0){
+        alert("Select items first!");
+        return;
+    }
+
+    if(method === "card" || method === "online"){
+        let handler = PaystackPop.setup({
+            key: 'pk_test_xxxxxxxxxxxxx',
+            email: 'customer@email.com',
+            amount: total * 100,
+            callback: function(response){
+                alert("Payment successful: " + response.reference);
+            }
+        });
+
+        handler.openIframe();
+    } else {
+        alert("Order placed successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
